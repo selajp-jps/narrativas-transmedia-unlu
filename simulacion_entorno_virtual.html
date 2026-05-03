@@ -1,0 +1,1062 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Simulación — Aula Virtual | Narrativas Transmedia</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,300;0,8..60,400;0,8..60,600;1,8..60,400&family=DM+Sans:wght@300;400;500;600&display=swap');
+
+  :root {
+    --unlu-blue: #1a3a5c;
+    --unlu-blue-mid: #2a5a8c;
+    --unlu-blue-light: #d6e6f4;
+    --unlu-orange: #c0510a;
+    --moodle-nav: #1a2a3a;
+    --moodle-sidebar: #f4f6f8;
+    --moodle-border: #d0d7de;
+    --moodle-green: #2d6a2d;
+    --moodle-green-light: #e8f5e8;
+    --text-dark: #1a1a2e;
+    --text-mid: #445566;
+    --text-light: #6b7c8d;
+    --badge-blue: #0066cc;
+    --badge-green: #2d7d2d;
+    --badge-orange: #c0510a;
+    --badge-purple: #5c3d8f;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: #e8edf2;
+    min-height: 100vh;
+    font-size: 13px;
+    color: var(--text-dark);
+  }
+
+  /* ── TOP BAR ── */
+  .topbar {
+    background: var(--moodle-nav);
+    color: white;
+    display: flex;
+    align-items: center;
+    padding: 0 20px;
+    height: 48px;
+    gap: 20px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+  }
+
+  .topbar-brand {
+    font-family: 'Source Serif 4', serif;
+    font-size: 15px;
+    font-weight: 600;
+    color: white;
+    letter-spacing: 0.01em;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .topbar-brand .moodle-m {
+    background: var(--unlu-orange);
+    color: white;
+    width: 26px;
+    height: 26px;
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 14px;
+    font-family: 'DM Sans', sans-serif;
+  }
+
+  .topbar-nav {
+    display: flex;
+    gap: 4px;
+    margin-left: 16px;
+  }
+
+  .topbar-nav a {
+    color: rgba(255,255,255,0.75);
+    text-decoration: none;
+    padding: 6px 10px;
+    border-radius: 4px;
+    font-size: 12px;
+    transition: all 0.15s;
+  }
+
+  .topbar-nav a:hover { background: rgba(255,255,255,0.1); color: white; }
+
+  .topbar-right {
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .user-avatar {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--unlu-orange), #e07030);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-weight: 600;
+    font-size: 12px;
+    cursor: pointer;
+  }
+
+  .notification-bell {
+    color: rgba(255,255,255,0.7);
+    font-size: 16px;
+    cursor: pointer;
+    position: relative;
+  }
+
+  .notif-dot {
+    position: absolute;
+    top: -2px;
+    right: -2px;
+    width: 8px;
+    height: 8px;
+    background: var(--unlu-orange);
+    border-radius: 50%;
+    border: 1.5px solid var(--moodle-nav);
+  }
+
+  /* ── BREADCRUMB ── */
+  .breadcrumb-bar {
+    background: white;
+    border-bottom: 1px solid var(--moodle-border);
+    padding: 8px 20px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    color: var(--text-light);
+  }
+
+  .breadcrumb-bar a { color: var(--badge-blue); text-decoration: none; }
+  .breadcrumb-bar a:hover { text-decoration: underline; }
+  .breadcrumb-sep { color: var(--moodle-border); }
+
+  /* ── COURSE HEADER ── */
+  .course-header {
+    background: linear-gradient(135deg, var(--unlu-blue) 0%, #0d2440 100%);
+    color: white;
+    padding: 28px 28px 22px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .course-header::before {
+    content: '';
+    position: absolute;
+    top: -40px;
+    right: -40px;
+    width: 200px;
+    height: 200px;
+    background: radial-gradient(circle, rgba(255,255,255,0.06) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .course-header::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--unlu-orange), #e07030, transparent);
+  }
+
+  .course-tag {
+    display: inline-block;
+    background: rgba(192,81,10,0.25);
+    border: 1px solid rgba(192,81,10,0.5);
+    color: #ffb380;
+    padding: 3px 10px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+
+  .course-title {
+    font-family: 'Source Serif 4', serif;
+    font-size: 22px;
+    font-weight: 600;
+    line-height: 1.3;
+    margin-bottom: 6px;
+    max-width: 680px;
+  }
+
+  .course-subtitle {
+    font-size: 13px;
+    color: rgba(255,255,255,0.65);
+    margin-bottom: 16px;
+  }
+
+  .course-meta {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+
+  .course-meta-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    color: rgba(255,255,255,0.75);
+    background: rgba(255,255,255,0.08);
+    padding: 4px 10px;
+    border-radius: 4px;
+  }
+
+  .course-meta-item .icon { font-size: 13px; }
+
+  /* ── LAYOUT ── */
+  .layout {
+    display: grid;
+    grid-template-columns: 240px 1fr;
+    gap: 0;
+    min-height: calc(100vh - 48px - 33px);
+  }
+
+  /* ── SIDEBAR ── */
+  .sidebar {
+    background: white;
+    border-right: 1px solid var(--moodle-border);
+    padding: 0;
+  }
+
+  .sidebar-section {
+    border-bottom: 1px solid var(--moodle-border);
+    padding: 0;
+  }
+
+  .sidebar-title {
+    padding: 12px 16px 8px;
+    font-size: 10px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--text-light);
+    background: var(--moodle-sidebar);
+    border-bottom: 1px solid var(--moodle-border);
+  }
+
+  .sidebar-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 9px 16px;
+    font-size: 12.5px;
+    color: var(--text-mid);
+    text-decoration: none;
+    cursor: pointer;
+    border-left: 3px solid transparent;
+    transition: all 0.12s;
+  }
+
+  .sidebar-item:hover {
+    background: var(--unlu-blue-light);
+    color: var(--unlu-blue);
+    border-left-color: var(--unlu-blue-mid);
+  }
+
+  .sidebar-item.active {
+    background: var(--unlu-blue-light);
+    color: var(--unlu-blue);
+    border-left-color: var(--unlu-blue);
+    font-weight: 500;
+  }
+
+  .sidebar-item .s-icon { font-size: 14px; width: 18px; text-align: center; }
+
+  .progress-mini {
+    margin: 10px 16px 14px;
+  }
+
+  .progress-label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 11px;
+    color: var(--text-light);
+    margin-bottom: 5px;
+  }
+
+  .progress-bar {
+    height: 5px;
+    background: var(--moodle-border);
+    border-radius: 3px;
+    overflow: hidden;
+  }
+
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--unlu-blue-mid), var(--badge-blue));
+    border-radius: 3px;
+    width: 38%;
+    transition: width 0.4s ease;
+  }
+
+  /* ── MAIN CONTENT ── */
+  .main {
+    padding: 24px 28px;
+    background: #f0f3f6;
+  }
+
+  /* ── ALERT/ANNOUNCEMENT ── */
+  .announcement {
+    background: white;
+    border: 1px solid var(--moodle-border);
+    border-left: 4px solid var(--unlu-orange);
+    border-radius: 6px;
+    padding: 14px 18px;
+    margin-bottom: 20px;
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+  }
+
+  .announcement-icon { font-size: 22px; flex-shrink: 0; margin-top: 1px; }
+
+  .announcement-body h4 {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-dark);
+    margin-bottom: 4px;
+  }
+
+  .announcement-body p {
+    font-size: 12px;
+    color: var(--text-mid);
+    line-height: 1.5;
+  }
+
+  .announcement-meta {
+    font-size: 11px;
+    color: var(--text-light);
+    margin-top: 6px;
+  }
+
+  /* ── SECTION LABEL ── */
+  .section-label {
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+    color: var(--text-light);
+    margin-bottom: 10px;
+    margin-top: 24px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .section-label::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--moodle-border);
+  }
+
+  /* ── MODULE CARD ── */
+  .module-card {
+    background: white;
+    border: 1px solid var(--moodle-border);
+    border-radius: 8px;
+    margin-bottom: 12px;
+    overflow: hidden;
+    transition: box-shadow 0.15s;
+  }
+
+  .module-card:hover { box-shadow: 0 2px 12px rgba(26,58,92,0.1); }
+
+  .module-header {
+    background: var(--unlu-blue);
+    color: white;
+    padding: 12px 18px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    cursor: pointer;
+  }
+
+  .module-number {
+    background: rgba(255,255,255,0.15);
+    border: 1px solid rgba(255,255,255,0.25);
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 600;
+    flex-shrink: 0;
+  }
+
+  .module-title-wrap { flex: 1; }
+
+  .module-title {
+    font-family: 'Source Serif 4', serif;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.3;
+  }
+
+  .module-desc {
+    font-size: 11px;
+    color: rgba(255,255,255,0.65);
+    margin-top: 2px;
+  }
+
+  .module-chevron { font-size: 12px; color: rgba(255,255,255,0.5); }
+
+  .module-body { padding: 0; }
+
+  .resource-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 18px;
+    border-bottom: 1px solid #f0f3f6;
+    cursor: pointer;
+    transition: background 0.1s;
+  }
+
+  .resource-item:last-child { border-bottom: none; }
+  .resource-item:hover { background: #f8fafc; }
+
+  .resource-icon {
+    width: 32px;
+    height: 32px;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 15px;
+    flex-shrink: 0;
+  }
+
+  .ri-guide { background: #e8f0fb; }
+  .ri-video { background: #fff0e8; }
+  .ri-forum { background: #e8f5e8; }
+  .ri-task { background: #f0e8f5; }
+  .ri-padlet { background: #fff8e0; }
+  .ri-glossary { background: #e8f8ff; }
+
+  .resource-info { flex: 1; }
+
+  .resource-name {
+    font-size: 12.5px;
+    font-weight: 500;
+    color: var(--text-dark);
+    line-height: 1.3;
+  }
+
+  .resource-meta {
+    font-size: 11px;
+    color: var(--text-light);
+    margin-top: 2px;
+  }
+
+  .resource-badge {
+    font-size: 10px;
+    padding: 2px 8px;
+    border-radius: 20px;
+    font-weight: 500;
+    white-space: nowrap;
+  }
+
+  .badge-blue { background: #e0eeff; color: var(--badge-blue); }
+  .badge-green { background: var(--moodle-green-light); color: var(--badge-green); }
+  .badge-orange { background: #fff0e8; color: var(--badge-orange); }
+  .badge-purple { background: #f0ebff; color: var(--badge-purple); }
+  .badge-grey { background: #f0f3f6; color: var(--text-light); }
+
+  /* ── SPECIAL: Bienvenida ── */
+  .welcome-card {
+    background: white;
+    border: 1px solid var(--moodle-border);
+    border-radius: 8px;
+    padding: 20px 22px;
+    margin-bottom: 20px;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 16px;
+    align-items: center;
+  }
+
+  .welcome-card h3 {
+    font-family: 'Source Serif 4', serif;
+    font-size: 17px;
+    font-weight: 600;
+    color: var(--unlu-blue);
+    margin-bottom: 6px;
+  }
+
+  .welcome-card p {
+    font-size: 12.5px;
+    color: var(--text-mid);
+    line-height: 1.6;
+    max-width: 500px;
+  }
+
+  .welcome-video-thumb {
+    width: 140px;
+    height: 82px;
+    background: linear-gradient(135deg, var(--unlu-blue), var(--unlu-blue-mid));
+    border-radius: 6px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    cursor: pointer;
+    flex-shrink: 0;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .welcome-video-thumb::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 30% 30%, rgba(255,255,255,0.08), transparent 60%);
+  }
+
+  .play-btn {
+    width: 32px;
+    height: 32px;
+    background: rgba(255,255,255,0.9);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    color: var(--unlu-blue);
+    padding-left: 2px;
+  }
+
+  .welcome-video-thumb span {
+    font-size: 10px;
+    color: rgba(255,255,255,0.75);
+    font-weight: 500;
+  }
+
+  /* ── BOTTOM GRID ── */
+  .bottom-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    margin-top: 14px;
+  }
+
+  .mini-card {
+    background: white;
+    border: 1px solid var(--moodle-border);
+    border-radius: 8px;
+    padding: 16px 18px;
+  }
+
+  .mini-card-title {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text-dark);
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+  }
+
+  .mini-card-title .dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  .forum-preview-item {
+    border-bottom: 1px solid #f0f3f6;
+    padding: 8px 0;
+    cursor: pointer;
+  }
+
+  .forum-preview-item:last-child { border-bottom: none; }
+
+  .forum-preview-item:hover .fpi-title { color: var(--badge-blue); }
+
+  .fpi-title {
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--text-dark);
+    line-height: 1.35;
+    margin-bottom: 3px;
+    transition: color 0.12s;
+  }
+
+  .fpi-meta {
+    font-size: 10.5px;
+    color: var(--text-light);
+    display: flex;
+    gap: 8px;
+  }
+
+  .fpi-unread {
+    background: var(--unlu-orange);
+    color: white;
+    font-size: 9px;
+    font-weight: 600;
+    padding: 1px 5px;
+    border-radius: 10px;
+    margin-left: auto;
+    align-self: flex-start;
+    margin-top: 1px;
+  }
+
+  .participant-row {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 6px 0;
+    border-bottom: 1px solid #f0f3f6;
+    cursor: pointer;
+  }
+
+  .participant-row:last-child { border-bottom: none; }
+
+  .p-avatar {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 10px;
+    font-weight: 600;
+    flex-shrink: 0;
+    color: white;
+  }
+
+  .p-info { flex: 1; }
+  .p-name { font-size: 12px; font-weight: 500; color: var(--text-dark); }
+  .p-role { font-size: 10.5px; color: var(--text-light); }
+
+  .p-status {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #aaa;
+  }
+
+  .p-status.online { background: #3cb371; }
+
+  /* ── FOOTER ── */
+  .page-footer {
+    background: var(--moodle-nav);
+    color: rgba(255,255,255,0.45);
+    text-align: center;
+    padding: 12px;
+    font-size: 11px;
+    border-top: 1px solid rgba(255,255,255,0.08);
+  }
+
+  /* ── LABEL SIMULATION ── */
+  .sim-label {
+    position: fixed;
+    bottom: 16px;
+    right: 16px;
+    background: var(--unlu-blue);
+    color: white;
+    padding: 8px 14px;
+    border-radius: 6px;
+    font-size: 11px;
+    font-weight: 500;
+    opacity: 0.85;
+    z-index: 200;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+  }
+
+  .section-intro {
+    background: white;
+    border: 1px solid var(--moodle-border);
+    border-radius: 8px;
+    padding: 16px 20px;
+    margin-bottom: 12px;
+    border-left: 4px solid var(--unlu-blue-mid);
+  }
+
+  .section-intro p {
+    font-size: 12.5px;
+    color: var(--text-mid);
+    line-height: 1.6;
+  }
+
+  .section-intro strong { color: var(--text-dark); }
+</style>
+</head>
+<body>
+
+<!-- TOP BAR -->
+<nav class="topbar">
+  <div class="topbar-brand">
+    <div class="moodle-m">M</div>
+    UNLu · Moodle Institucional
+  </div>
+  <div class="topbar-nav">
+    <a href="#">Inicio</a>
+    <a href="#">Mis cursos</a>
+    <a href="#">Calendario</a>
+    <a href="#">Mensajes</a>
+  </div>
+  <div class="topbar-right">
+    <div class="notification-bell">🔔<div class="notif-dot"></div></div>
+    <div class="user-avatar" title="Docente responsable">PS</div>
+  </div>
+</nav>
+
+<!-- BREADCRUMB -->
+<div class="breadcrumb-bar">
+  <a href="#">Inicio</a>
+  <span class="breadcrumb-sep">›</span>
+  <a href="#">Departamento de Ciencias Sociales</a>
+  <span class="breadcrumb-sep">›</span>
+  <a href="#">Capacitación docente</a>
+  <span class="breadcrumb-sep">›</span>
+  <span>Narrativas Transmedia — Innovación didáctica</span>
+</div>
+
+<!-- COURSE HEADER -->
+<div class="course-header">
+  <div class="course-tag">Curso-Taller · Modalidad asincrónica</div>
+  <div class="course-title">Narrativas Transmedia para la innovación didáctica en la Formación Emprendedora</div>
+  <div class="course-subtitle">Departamento de Ciencias Sociales · Universidad Nacional de Luján · 2026</div>
+  <div class="course-meta">
+    <div class="course-meta-item"><span class="icon">👤</span> Docente: Pablo Sela</div>
+    <div class="course-meta-item"><span class="icon">🤝</span> Tutoras: María José · Carolina</div>
+    <div class="course-meta-item"><span class="icon">📍</span> Sedes: Luján · San Miguel · Campana · Chivilcoy</div>
+    <div class="course-meta-item"><span class="icon">📅</span> 2º cuatrimestre 2026</div>
+    <div class="course-meta-item"><span class="icon">🏛️</span> Acredita en carrera docente</div>
+  </div>
+</div>
+
+<!-- LAYOUT -->
+<div class="layout">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="sidebar-section">
+      <div class="sidebar-title">Navegación del curso</div>
+      <a class="sidebar-item active"><span class="s-icon">🏠</span> Inicio del curso</a>
+      <a class="sidebar-item"><span class="s-icon">📋</span> Programa y cronograma</a>
+      <a class="sidebar-item"><span class="s-icon">📜</span> Rúbrica de evaluación</a>
+      <a class="sidebar-item"><span class="s-icon">❓</span> Consultas técnicas</a>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-title">Módulos</div>
+      <a class="sidebar-item"><span class="s-icon">①</span> ¿Qué es la narrativa transmedia?</a>
+      <a class="sidebar-item"><span class="s-icon">②</span> ¿Por qué tiene sentido en la universidad?</a>
+      <a class="sidebar-item"><span class="s-icon">③</span> ¿Cómo diseñar una experiencia transmedia?</a>
+      <a class="sidebar-item"><span class="s-icon">④</span> Tu propuesta de aplicación</a>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-title">Espacios colectivos</div>
+      <a class="sidebar-item"><span class="s-icon">💬</span> Foro general del curso</a>
+      <a class="sidebar-item"><span class="s-icon">📖</span> Glosario transmedia</a>
+      <a class="sidebar-item"><span class="s-icon">🗂️</span> Portfolios · Padlet</a>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-title">Mi avance</div>
+      <div class="progress-mini">
+        <div class="progress-label">
+          <span>Progreso general</span>
+          <span style="color: var(--badge-blue); font-weight: 600;">38%</span>
+        </div>
+        <div class="progress-bar"><div class="progress-fill"></div></div>
+      </div>
+      <a class="sidebar-item"><span class="s-icon">✅</span> Mis actividades</a>
+      <a class="sidebar-item"><span class="s-icon">🏅</span> Mis calificaciones</a>
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <main class="main">
+
+    <!-- ANNOUNCEMENT -->
+    <div class="announcement">
+      <div class="announcement-icon">📢</div>
+      <div class="announcement-body">
+        <h4>Bienvenida al Módulo 2 — ¿Por qué tiene sentido en la universidad?</h4>
+        <p>Esta semana exploramos los fundamentos pedagógicos de la narrativa transmedia. Les propongo comenzar por el video de encuadre y luego sumergirse en la guía. El foro conceptual abre el jueves.</p>
+        <div class="announcement-meta">Pablo Sela · Publicado el 28 de abril de 2026</div>
+      </div>
+    </div>
+
+    <!-- WELCOME CARD -->
+    <div class="welcome-card">
+      <div>
+        <h3>Video de bienvenida al curso</h3>
+        <p>Una presentación breve del recorrido, las herramientas que vamos a usar y lo que espero de este espacio compartido. Antes de arrancar con los módulos, este video nos sirve de encuadre colectivo.</p>
+        <div style="margin-top:10px;">
+          <span class="resource-badge badge-grey">⏱ 7 min · Pablo Sela</span>
+        </div>
+      </div>
+      <div class="welcome-video-thumb">
+        <div class="play-btn">▶</div>
+        <span>Video bienvenida</span>
+      </div>
+    </div>
+
+    <!-- MODULES -->
+    <div class="section-label">Módulos del curso</div>
+
+    <!-- MODULE 1 -->
+    <div class="module-card">
+      <div class="module-header" style="background: #2d6a2d;">
+        <div class="module-number">1</div>
+        <div class="module-title-wrap">
+          <div class="module-title">¿Qué entendemos por narrativa transmedia en educación universitaria?</div>
+          <div class="module-desc">Fundamentos conceptuales · Glosario central · Lecturas de referencia</div>
+        </div>
+        <span class="module-chevron">✓</span>
+      </div>
+      <div class="module-body">
+        <div class="resource-item">
+          <div class="resource-icon ri-guide">📘</div>
+          <div class="resource-info">
+            <div class="resource-name">Guía hipermedia — Unidad 1: Conceptos clave</div>
+            <div class="resource-meta">eXeLearning · Recorrido no lineal · ~45 min</div>
+          </div>
+          <span class="resource-badge badge-green">✓ Completado</span>
+        </div>
+        <div class="resource-item">
+          <div class="resource-icon ri-video">🎬</div>
+          <div class="resource-info">
+            <div class="resource-name">Video de encuadre — ¿De qué hablamos cuando hablamos de transmedia?</div>
+            <div class="resource-meta">Video · 6 min · Producción propia</div>
+          </div>
+          <span class="resource-badge badge-green">✓ Completado</span>
+        </div>
+        <div class="resource-item">
+          <div class="resource-icon ri-forum">💬</div>
+          <div class="resource-info">
+            <div class="resource-name">Foro: ¿Qué prácticas digitales reconocés en tus estudiantes?</div>
+            <div class="resource-meta">3 respuestas · Cerrado · Síntesis docente disponible</div>
+          </div>
+          <span class="resource-badge badge-green">✓ Participado</span>
+        </div>
+        <div class="resource-item">
+          <div class="resource-icon ri-padlet">🗂️</div>
+          <div class="resource-info">
+            <div class="resource-name">Portfolio personal — Primera reflexión: mi punto de partida</div>
+            <div class="resource-meta">Padlet individual · Visible para el grupo</div>
+          </div>
+          <span class="resource-badge badge-green">✓ Completado</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- MODULE 2 (CURRENT) -->
+    <div class="module-card" style="border-color: var(--unlu-blue-mid);">
+      <div class="module-header">
+        <div class="module-number">2</div>
+        <div class="module-title-wrap">
+          <div class="module-title">¿Por qué tiene sentido en la universidad?</div>
+          <div class="module-desc">Argumentos pedagógicos · Engagement · Cultura participativa · Foro conceptual</div>
+        </div>
+        <span class="module-chevron" style="color: rgba(255,255,255,0.8);">↓</span>
+      </div>
+      <div class="module-body">
+        <div class="section-intro" style="margin: 12px 18px;">
+          <p><strong>Módulo en curso.</strong> Esta semana analizamos por qué la narrativa transmedia tiene sentido específicamente en el contexto de la educación superior: qué aporta al aprendizaje, cómo se articula con los saberes complejos que trabajamos en la universidad y qué implica para la práctica docente.</p>
+        </div>
+        <div class="resource-item">
+          <div class="resource-icon ri-video">🎬</div>
+          <div class="resource-info">
+            <div class="resource-name">Video de encuadre — Transmedia y aprendizaje profundo</div>
+            <div class="resource-meta">Video · 8 min · Producción propia</div>
+          </div>
+          <span class="resource-badge badge-blue">Nuevo</span>
+        </div>
+        <div class="resource-item">
+          <div class="resource-icon ri-guide">📘</div>
+          <div class="resource-info">
+            <div class="resource-name">Guía hipermedia — Unidad 2: ¿Por qué transmedia en la universidad?</div>
+            <div class="resource-meta">eXeLearning · Incluye: lecturas, casos, infografías · ~50 min</div>
+          </div>
+          <span class="resource-badge badge-blue">En curso</span>
+        </div>
+        <div class="resource-item">
+          <div class="resource-icon ri-forum">💬</div>
+          <div class="resource-info">
+            <div class="resource-name">Foro conceptual: El transmedia y tu asignatura — ¿dónde ves posibilidades?</div>
+            <div class="resource-meta">Abre el jueves 30/4 · María José modera · Síntesis el viernes 9/5</div>
+          </div>
+          <span class="resource-badge badge-orange">Abre pronto</span>
+        </div>
+        <div class="resource-item">
+          <div class="resource-icon ri-padlet">🗂️</div>
+          <div class="resource-info">
+            <div class="resource-name">Portfolio — Reflexión 2: ¿Qué podría cambiar en mi forma de enseñar?</div>
+            <div class="resource-meta">Padlet · Consigna disponible al finalizar la guía</div>
+          </div>
+          <span class="resource-badge badge-grey">Próximamente</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- MODULE 3 -->
+    <div class="module-card" style="opacity: 0.7;">
+      <div class="module-header" style="background: #4a3a6a;">
+        <div class="module-number">3</div>
+        <div class="module-title-wrap">
+          <div class="module-title">¿Cómo diseñar una experiencia transmedia?</div>
+          <div class="module-desc">Cuatro ejes de diseño · Ejemplos aplicados · Construcción colaborativa por sede</div>
+        </div>
+        <span class="module-chevron">🔒</span>
+      </div>
+    </div>
+
+    <!-- MODULE 4 -->
+    <div class="module-card" style="opacity: 0.7;">
+      <div class="module-header" style="background: #6a3a1a;">
+        <div class="module-number">4</div>
+        <div class="module-title-wrap">
+          <div class="module-title">Tu propuesta de aplicación</div>
+          <div class="module-desc">Actividad integradora · Entrega final · Acreditación</div>
+        </div>
+        <span class="module-chevron">🔒</span>
+      </div>
+    </div>
+
+    <!-- BOTTOM GRID -->
+    <div class="bottom-grid">
+
+      <!-- FOROS ACTIVOS -->
+      <div class="mini-card">
+        <div class="mini-card-title">
+          <div class="dot" style="background: var(--moodle-green);"></div>
+          Foros activos
+        </div>
+
+        <div class="forum-preview-item">
+          <div style="display: flex; align-items: flex-start; gap: 6px;">
+            <div class="fpi-title">Foro general: dudas, consultas y comentarios del recorrido</div>
+            <div class="fpi-unread">2</div>
+          </div>
+          <div class="fpi-meta">
+            <span>💬 7 mensajes</span>
+            <span>Última: hace 3 hs</span>
+          </div>
+        </div>
+
+        <div class="forum-preview-item">
+          <div class="fpi-title">Foro conceptual Módulo 1 — Síntesis docente disponible</div>
+          <div class="fpi-meta">
+            <span>💬 14 respuestas</span>
+            <span>Cerrado · 22/4</span>
+          </div>
+        </div>
+
+        <div class="forum-preview-item">
+          <div class="fpi-title">Foro colaborativo por sede — Sede Luján: avances del diseño</div>
+          <div class="fpi-meta">
+            <span>💬 5 mensajes</span>
+            <span>Última: ayer</span>
+          </div>
+        </div>
+
+        <div class="forum-preview-item" style="opacity: 0.55;">
+          <div class="fpi-title">Foro conceptual Módulo 2 — Abre el 30/4</div>
+          <div class="fpi-meta"><span>🔒 No disponible aún</span></div>
+        </div>
+      </div>
+
+      <!-- PARTICIPANTES -->
+      <div class="mini-card">
+        <div class="mini-card-title">
+          <div class="dot" style="background: var(--badge-blue);"></div>
+          Equipo docente y participantes
+        </div>
+
+        <div class="participant-row">
+          <div class="p-avatar" style="background: linear-gradient(135deg, var(--unlu-orange), #e07030);">PS</div>
+          <div class="p-info">
+            <div class="p-name">Pablo Sela</div>
+            <div class="p-role">Docente responsable · Contenidista</div>
+          </div>
+          <div class="p-status online" title="En línea"></div>
+        </div>
+
+        <div class="participant-row">
+          <div class="p-avatar" style="background: linear-gradient(135deg, #2d6a2d, #3cb371);">MJ</div>
+          <div class="p-info">
+            <div class="p-name">María José</div>
+            <div class="p-role">Tutora pedagógica</div>
+          </div>
+          <div class="p-status online" title="En línea"></div>
+        </div>
+
+        <div class="participant-row">
+          <div class="p-avatar" style="background: linear-gradient(135deg, #5c3d8f, #8060c0);">CA</div>
+          <div class="p-info">
+            <div class="p-name">Carolina</div>
+            <div class="p-role">Tutora de contenido (eventual)</div>
+          </div>
+          <div class="p-status" title="Fuera de línea"></div>
+        </div>
+
+        <div style="border-top: 1px solid #f0f3f6; margin: 8px 0 6px;"></div>
+
+        <div class="participant-row">
+          <div class="p-avatar" style="background: linear-gradient(135deg, #445566, #667788);">GL</div>
+          <div class="p-info">
+            <div class="p-name">Graciela López</div>
+            <div class="p-role">Participante · Sede Luján</div>
+          </div>
+          <div class="p-status online"></div>
+        </div>
+
+        <div class="participant-row">
+          <div class="p-avatar" style="background: linear-gradient(135deg, #886644, #aa8855);">RM</div>
+          <div class="p-info">
+            <div class="p-name">Roberto Méndez</div>
+            <div class="p-role">Participante · Sede San Miguel</div>
+          </div>
+          <div class="p-status"></div>
+        </div>
+
+        <div style="text-align: right; margin-top: 8px;">
+          <a href="#" style="font-size: 11px; color: var(--badge-blue); text-decoration: none;">Ver todos los participantes →</a>
+        </div>
+      </div>
+
+    </div>
+
+  </main>
+</div>
+
+<!-- FOOTER -->
+<div class="page-footer">
+  Universidad Nacional de Luján · Sistema Institucional de Educación a Distancia (SIED-UNLu) · Plataforma Moodle institucional
+</div>
+
+<!-- SIM LABEL -->
+<div class="sim-label">🖥 Simulación del entorno virtual — Entrega Final DyGEVdF 2026</div>
+
+</body>
+</html>
